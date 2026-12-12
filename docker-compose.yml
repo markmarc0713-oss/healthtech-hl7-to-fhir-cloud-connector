@@ -1,0 +1,14 @@
+﻿version: '3.8'
+
+services:
+  fhir_mirth:
+    image: nextgenhealthcare/connect:latest
+    container_name: fhir_mirth
+    restart: always
+    ports:
+      - "8447:8443"
+      - "6691:6691"
+    environment:
+      - VMOPTIONS=-Xmx1024m
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
